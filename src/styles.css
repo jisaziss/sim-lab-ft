@@ -1,0 +1,286 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * SIM-LAB FT design system: drafting-paper canvas, blueprint ink, steel blue,
+ * safety-signal orange, hazard yellow and concrete grey.
+ */
+
+@theme inline {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Brand palette */
+  --color-ink: var(--ink);
+  --color-steel: var(--steel);
+  --color-signal: var(--signal);
+  --color-sun: var(--sun);
+  --color-concrete: var(--concrete);
+  --color-paper: var(--paper);
+  --color-ok: var(--ok);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --paper: oklch(0.968 0.012 85);
+  --ink: oklch(0.29 0.085 260);
+  --steel: oklch(0.5 0.07 235);
+  --signal: oklch(0.66 0.19 42);
+  --sun: oklch(0.86 0.16 90);
+  --concrete: oklch(0.78 0.012 80);
+  --ok: oklch(0.6 0.15 150);
+
+  --background: var(--paper);
+  --foreground: oklch(0.25 0.05 260);
+  --card: oklch(0.985 0.008 85);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.985 0.008 85);
+  --popover-foreground: var(--foreground);
+  --primary: var(--ink);
+  --primary-foreground: oklch(0.975 0.01 85);
+  --secondary: var(--steel);
+  --secondary-foreground: oklch(0.975 0.01 85);
+  --muted: oklch(0.93 0.014 85);
+  --muted-foreground: oklch(0.46 0.03 255);
+  --accent: var(--sun);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.84 0.02 85);
+  --input: oklch(0.84 0.02 85);
+  --ring: var(--ink);
+
+  --shadow-doc: 0 30px 40px -18px oklch(0.25 0.06 260 / 0.5);
+  --shadow-chip: 0 14px 30px -16px oklch(0.25 0.08 260 / 0.55);
+
+  --chart-1: var(--ink);
+  --chart-2: var(--steel);
+  --chart-3: var(--signal);
+  --chart-4: var(--sun);
+  --chart-5: var(--concrete);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: oklch(0.975 0.01 85);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ink);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Condensed display type used for every headline */
+@utility font-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* Small mono tag for use-case codes (UC-01 ...) */
+@utility uc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent);
+  padding: 0.15rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+/* Small outlined pill (nav links, secondary buttons) */
+@utility pill-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 35%, transparent);
+  color: var(--foreground);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  &:hover {
+    background-color: var(--foreground);
+    color: var(--background);
+    border-color: var(--foreground);
+  }
+}
+
+/* Solid ink pill (primary call to action) */
+@utility pill-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--ink);
+  color: var(--primary-foreground);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: transform 0.2s, filter 0.2s;
+  &:hover {
+    filter: brightness(1.2);
+    transform: translateY(-1px);
+  }
+}
+
+/* Circular outlined icon button */
+@utility icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 35%, transparent);
+  color: var(--foreground);
+  transition: background-color 0.2s, color 0.2s;
+  &:hover {
+    background-color: var(--foreground);
+    color: var(--background);
+  }
+}
+
+/* Floating status notification chip */
+@utility status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  background-color: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--shadow-chip);
+}
+
+@utility shadow-doc {
+  filter: drop-shadow(var(--shadow-doc));
+}
+
+/* Faint blueprint grid used behind coloured tiles */
+@utility blueprint-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--primary-foreground) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--primary-foreground) 9%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-doc {
+  0%,
+  100% {
+    transform: rotate(-10deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-7deg) translateY(-10px);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--ok) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--ok) 0%, transparent);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@utility animate-float-doc {
+  animation: float-doc 6s ease-in-out infinite;
+}
+
+@utility animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
